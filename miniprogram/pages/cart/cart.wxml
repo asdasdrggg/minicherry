@@ -1,0 +1,43 @@
+<view class="page cart-page">
+  <empty-state wx:if="{{!loading && items.length === 0}}" text="购物车暂无商品" />
+  <button wx:if="{{!loading && items.length === 0}}" class="primary-button" bindtap="goCategory">去分类选品</button>
+
+  <view class="cart-list">
+    <view wx:for="{{items}}" wx:key="id" class="card cart-item {{!item.available ? 'disabled' : ''}}">
+      <view
+        class="check {{item.checked ? 'active' : ''}}"
+        data-id="{{item.id}}"
+        data-checked="{{item.checked}}"
+        bindtap="toggleItem"
+      >
+        ✓
+      </view>
+      <image src="{{item.product.mainImage}}" mode="aspectFill" />
+      <view class="info">
+        <view class="name">{{item.product.name}}</view>
+        <view class="muted">{{item.specText}}</view>
+        <view class="reason" wx:if="{{!item.available}}">{{item.reason}}</view>
+        <view class="bottom">
+          <view>
+            <view class="price">{{item.priceText}}</view>
+            <view class="muted">小计 {{item.amountText}}</view>
+          </view>
+          <view class="stepper">
+            <button data-id="{{item.id}}" data-delta="-1" bindtap="changeQuantity">-</button>
+            <text>{{item.quantity}}</text>
+            <button data-id="{{item.id}}" data-delta="1" bindtap="changeQuantity">+</button>
+          </view>
+        </view>
+        <button class="remove" data-id="{{item.id}}" bindtap="removeItem">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{items.length > 0}}" class="settle-bar">
+    <view>
+      <view class="muted">已选 {{checkedCount}} 件 · 优惠 {{discountAmountText}}</view>
+      <view class="pay">合计 {{payAmountText}}</view>
+    </view>
+    <button bindtap="checkout">去结算</button>
+  </view>
+</view>

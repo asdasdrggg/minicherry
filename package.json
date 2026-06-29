@@ -1,0 +1,38 @@
+{
+  "name": "cherry-shop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "admin"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.typecheck.json && npm run --workspace admin typecheck",
+    "lint": "node scripts/lint.mjs",
+    "check:content": "node scripts/check-content.mjs",
+    "sync:miniprogram-shared": "node scripts/sync-miniprogram-shared.mjs",
+    "test": "vitest run",
+    "test:business": "vitest run tests/business",
+    "test:flow": "vitest run tests/mock-flow",
+    "build:admin": "npm run --workspace admin build",
+    "reset:mock-data": "tsx scripts/reset-mock-data.ts",
+    "dev:admin": "npm run --workspace admin dev",
+    "dev:mock-server": "tsx mock-server/server.ts",
+    "wxmp:devtools:doctor": "node scripts/wxmp-agent.mjs devtools doctor --project .",
+    "wxmp:runner:doctor": "node scripts/wxmp-agent.mjs runner doctor --project . --adapter tests/miniprogram-agent/cherry.adapter.cjs",
+    "wxmp:open": "node scripts/wxmp-agent.mjs devtools open --project .",
+    "wxmp:dev": "node scripts/wxmp-agent.mjs devtools dev --project .",
+    "wxmp:status": "node scripts/wxmp-agent.mjs devtools status --project .",
+    "wxmp:home-smoke": "node scripts/wxmp-agent.mjs runner run-flow --project . --adapter tests/miniprogram-agent/cherry.adapter.cjs --flow tests/miniprogram-agent/home-smoke.flow.cjs",
+    "wxmp:smoke": "node scripts/wxmp-smoke.cjs"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.3",
+    "tsx": "^4.22.4",
+    "typescript": "^5.9.3",
+    "vite": "^8.0.16",
+    "vitest": "^4.0.16",
+    "vue": "^3.5.25"
+  }
+}

@@ -1,0 +1,33 @@
+<view class="page coupons">
+  <view wx:if="{{claimable.length > 0}}" class="section">
+    <view class="section-title">可领取</view>
+    <view class="coupon claimable" wx:for="{{claimable}}" wx:key="id">
+      <view class="coupon-left">
+        <view class="coupon-big">{{item.typeText}}</view>
+        <view class="coupon-name">{{item.name}}</view>
+        <view class="coupon-valid">{{item.validText}}</view>
+      </view>
+      <button class="claim-btn" size="mini" data-id="{{item.id}}" bindtap="claim" loading="{{claiming}}">领取</button>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">我的优惠券</view>
+    <empty-state wx:if="{{mine.length === 0 && !loading}}" text="暂无优惠券，快去上方领取吧" />
+    <view
+      wx:for="{{mine}}"
+      wx:key="id"
+      class="coupon {{item.usable ? 'usable' : 'disabled'}}"
+    >
+      <view class="coupon-left">
+        <view class="coupon-big">{{item.typeText}}</view>
+        <view class="coupon-name">{{item.name}}</view>
+        <view class="coupon-valid">{{item.validText}}</view>
+        <view wx:if="{{!item.usable}}" class="coupon-reason">{{item.invalidReason || item.statusText}}</view>
+      </view>
+      <view class="coupon-tag {{item.usable ? '' : 'grey'}}">{{item.statusText}}</view>
+    </view>
+  </view>
+
+  <view class="tips">优惠券在订单确认页可选择使用，满减券需满足门槛，免运费券可抵扣运费；全额退款会归还优惠券。</view>
+</view>

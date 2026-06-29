@@ -1,0 +1,44 @@
+<view class="page aftersale-detail" wx:if="{{aftersale}}">
+  <view class="card block">
+    <view class="top">
+      <view>
+        <view class="title">{{aftersale.aftersaleNo}}</view>
+        <view class="muted">{{aftersale.orderNo}}</view>
+      </view>
+      <text class="status">{{aftersale.statusText}}</text>
+    </view>
+  </view>
+
+  <view class="card block">
+    <view class="row"><text>申请原因</text><text>{{aftersale.reasonText}}</text></view>
+    <view class="row"><text>申请时间</text><text>{{aftersale.createdAtText}}</text></view>
+    <view class="row"><text>更新时间</text><text>{{aftersale.updatedAtText}}</text></view>
+    <view class="row"><text>退款金额</text><text>{{aftersale.refundAmountText}}</text></view>
+    <view class="desc">{{aftersale.description}}</view>
+  </view>
+
+  <view class="card block" wx:if="{{aftersale.adminRemark || aftersale.rejectReason}}">
+    <view class="block-title">商家处理说明</view>
+    <view class="desc">{{aftersale.adminRemark || aftersale.rejectReason}}</view>
+  </view>
+
+  <view class="card block" wx:if="{{aftersale.reshipInfo}}">
+    <view class="block-title">补发物流</view>
+    <view class="row"><text>快递公司</text><text>{{aftersale.reshipInfo.company}}</text></view>
+    <view class="row"><text>快递单号</text><text>{{aftersale.reshipInfo.trackingNo}}</text></view>
+  </view>
+
+  <view class="card block" wx:if="{{aftersale.images.length}}">
+    <view class="block-title">售后凭证</view>
+    <view class="images">
+      <image
+        wx:for="{{aftersale.images}}"
+        wx:key="id"
+        src="{{item.thumbnailUrl || item.url}}"
+        mode="aspectFill"
+        data-url="{{item.url}}"
+        bindtap="previewImage"
+      />
+    </view>
+  </view>
+</view>

@@ -1,0 +1,72 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/category/category",
+    "pages/cart/cart",
+    "pages/product-detail/product-detail",
+    "pages/order-confirm/order-confirm",
+    "pages/pay-result/pay-result",
+    "pages/orders/orders",
+    "pages/order-detail/order-detail",
+    "pages/aftersale/aftersale",
+    "pages/aftersales/aftersales",
+    "pages/aftersale-detail/aftersale-detail",
+    "pages/address-list/address-list",
+    "pages/address-edit/address-edit",
+    "pages/user/user",
+    "pages/favorites/favorites",
+    "pages/footprints/footprints",
+    "pages/coupons/coupons",
+    "pages/policy/policy"
+  ],
+  "window": {
+    "navigationBarTitleText": "汉源水果特产专卖",
+    "navigationBarBackgroundColor": "#9E2A2F",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FAF7F2"
+  },
+  "requiredPrivateInfos": [
+    "chooseAddress"
+  ],
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#9E2A2F",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "assets/tabbar/home-normal.png",
+        "selectedIconPath": "assets/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/category/category",
+        "text": "分类",
+        "iconPath": "assets/tabbar/category-normal.png",
+        "selectedIconPath": "assets/tabbar/category-active.png"
+      },
+      {
+        "pagePath": "pages/cart/cart",
+        "text": "购物车",
+        "iconPath": "assets/tabbar/cart-normal.png",
+        "selectedIconPath": "assets/tabbar/cart-active.png"
+      },
+      {
+        "pagePath": "pages/orders/orders",
+        "text": "订单",
+        "iconPath": "assets/tabbar/orders-normal.png",
+        "selectedIconPath": "assets/tabbar/orders-active.png"
+      },
+      {
+        "pagePath": "pages/user/user",
+        "text": "我的",
+        "iconPath": "assets/tabbar/user-normal.png",
+        "selectedIconPath": "assets/tabbar/user-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

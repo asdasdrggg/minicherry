@@ -1,0 +1,37 @@
+<view class="page aftersale">
+  <view class="card block">
+    <view class="block-title">售后原因</view>
+    <view class="reason-list">
+      <view
+        wx:for="{{reasons}}"
+        wx:key="value"
+        class="reason {{reason === item.value ? 'active' : ''}}"
+        data-value="{{item.value}}"
+        bindtap="selectReason"
+      >
+        {{item.label}}
+      </view>
+    </view>
+  </view>
+
+  <view class="card block">
+    <view class="block-title">问题描述</view>
+    <textarea placeholder="请说明坏果、少重、物流等具体情况" value="{{description}}" bindinput="onDescriptionInput" />
+  </view>
+
+  <view class="card block">
+    <view class="block-title">图片凭证</view>
+    <view class="helper">请上传外包装、坏果或重量凭证照片，后台可查看缩略图和大图。</view>
+    <view class="images">
+      <view class="image-item" wx:for="{{images}}" wx:key="id">
+        <image src="{{item.thumbnailUrl}}" mode="aspectFill" data-url="{{item.url}}" bindtap="previewImage" />
+        <button class="remove" data-id="{{item.id}}" bindtap="removeImage">删除</button>
+      </view>
+      <button class="upload" bindtap="chooseImage">上传图片</button>
+    </view>
+  </view>
+
+  <button class="primary-button" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">
+    {{submitting ? '提交中' : '提交售后申请'}}
+  </button>
+</view>

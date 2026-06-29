@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "status-tag": "/components/status-tag/status-tag",
+    "empty-state": "/components/empty-state/empty-state"
+  },
+  "navigationBarTitleText": "我的订单"
+}

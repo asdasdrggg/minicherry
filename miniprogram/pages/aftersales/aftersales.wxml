@@ -1,0 +1,21 @@
+<view class="page aftersales-page">
+  <empty-state wx:if="{{!loading && aftersales.length === 0}}" text="暂无售后记录" />
+  <view
+    wx:for="{{aftersales}}"
+    wx:key="id"
+    class="card aftersale-card"
+    data-id="{{item.id}}"
+    bindtap="goDetail"
+  >
+    <view class="top">
+      <view>
+        <view class="title">{{item.aftersaleNo}}</view>
+        <view class="muted">{{item.orderNo}} · {{item.updatedAtText}}</view>
+      </view>
+      <text class="status">{{item.statusText}}</text>
+    </view>
+    <view class="reason">{{item.reasonText}}</view>
+    <view class="desc">{{item.description}}</view>
+    <view class="muted">退款金额：{{item.refundAmountText}}</view>
+  </view>
+</view>

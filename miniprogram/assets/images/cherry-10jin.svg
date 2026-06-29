@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff4f2"/>
+      <stop offset="1" stop-color="#faf7f2"/>
+    </linearGradient>
+    <linearGradient id="fruit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#cf3a46"/>
+      <stop offset="1" stop-color="#801923"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="600" fill="url(#bg)"/>
+  <rect x="188" y="182" width="524" height="300" rx="34" fill="#ffffff"/>
+  <rect x="220" y="214" width="460" height="236" rx="26" fill="#f8efe8"/>
+  <path d="M258 250c128-82 260-82 396 0" fill="none" stroke="#4f7d57" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="315" cy="332" r="68" fill="url(#fruit)"/>
+  <circle cx="395" cy="360" r="78" fill="url(#fruit)"/>
+  <circle cx="485" cy="333" r="70" fill="url(#fruit)"/>
+  <circle cx="570" cy="365" r="76" fill="url(#fruit)"/>
+  <circle cx="346" cy="288" r="16" fill="#fff6f4" opacity=".62"/>
+  <circle cx="468" cy="296" r="18" fill="#fff6f4" opacity=".56"/>
+  <circle cx="548" cy="326" r="16" fill="#fff6f4" opacity=".6"/>
+  <path d="M188 240h524" stroke="#9e2a2f" stroke-width="12" opacity=".22"/>
+  <text x="450" y="130" text-anchor="middle" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="44" font-weight="800" fill="#2f2f2f">汉源车厘子礼盒</text>
+  <text x="450" y="525" text-anchor="middle" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="34" font-weight="700" fill="#9e2a2f">10斤礼盒装 · 亲友分享</text>
+</svg>

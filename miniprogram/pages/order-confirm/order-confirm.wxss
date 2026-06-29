@@ -1,0 +1,154 @@
+.confirm {
+  padding-bottom: calc(56rpx + env(safe-area-inset-bottom));
+}
+
+.block,
+.product,
+.address-block {
+  margin-bottom: 22rpx;
+  padding: 24rpx;
+}
+
+.address-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+}
+
+.block-title {
+  margin-bottom: 18rpx;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.address-name {
+  margin-bottom: 8rpx;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.address-error {
+  margin-top: 10rpx;
+  color: #9e2a2f;
+  font-size: 24rpx;
+}
+
+.arrow {
+  flex: 0 0 auto;
+  color: #b08d8d;
+  font-size: 48rpx;
+}
+
+input,
+textarea {
+  width: 100%;
+  min-height: 76rpx;
+  margin-top: 12rpx;
+  padding: 0 18rpx;
+  border-radius: 12rpx;
+  background: #f8f8f8;
+  box-sizing: border-box;
+  font-size: 26rpx;
+}
+
+textarea {
+  height: 150rpx;
+  padding-top: 18rpx;
+}
+
+.row-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12rpx;
+}
+
+.product {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 18rpx;
+}
+
+.product image {
+  width: 170rpx;
+  height: 170rpx;
+  border-radius: 12rpx;
+  background: #fff4f2;
+}
+
+.product-info {
+  flex: 1;
+}
+
+.name {
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.batch {
+  margin-top: 8rpx;
+  color: #4f7d57;
+  font-size: 23rpx;
+}
+
+.line-price {
+  margin-top: 10rpx;
+  color: #9e2a2f;
+  font-size: 26rpx;
+  font-weight: 800;
+}
+
+.fee-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14rpx;
+  color: #666666;
+  font-size: 28rpx;
+}
+
+.fee-row.total {
+  color: #333333;
+  font-weight: 800;
+}
+
+.coupon-row {
+  align-items: center;
+}
+
+.coupon-pick {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.coupon-value.active {
+  color: #9e2a2f;
+  font-weight: 700;
+}
+
+.discount {
+  color: #9e2a2f;
+}
+
+.agree {
+  display: flex;
+  gap: 12rpx;
+  align-items: flex-start;
+  margin: 18rpx 0 26rpx;
+  color: #666666;
+  font-size: 24rpx;
+  line-height: 1.55;
+}
+
+.agree-copy {
+  flex: 1;
+}
+
+.policy-link {
+  color: #9e2a2f;
+  font-weight: 700;
+}
+
+.submit {
+  margin-top: 26rpx;
+}

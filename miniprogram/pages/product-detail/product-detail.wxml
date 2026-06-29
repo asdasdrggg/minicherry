@@ -1,0 +1,127 @@
+<view class="page detail" wx:if="{{product}}">
+  <swiper class="swiper" indicator-dots circular autoplay>
+    <swiper-item wx:for="{{galleryImages}}" wx:key="*this">
+      <image class="swiper-image" src="{{item}}" mode="aspectFill" />
+    </swiper-item>
+  </swiper>
+
+  <view class="card main">
+    <view wx:if="{{statusText}}" class="status-line">{{statusText}}</view>
+    <view wx:if="{{product.badges && product.badges.length}}" class="badge-row">
+      <text wx:for="{{product.badges}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="name">{{product.name}}</view>
+    <view class="subtitle">{{product.subtitle}}</view>
+    <view class="price-row">
+      <price-tag text="{{priceText}}" />
+      <text wx:if="{{originalPriceText}}" class="original-price">{{originalPriceText}}</text>
+    </view>
+    <view class="stock">{{stockText}} · {{limitText}}</view>
+    <view class="batch-card">
+      <view>
+        <text>采摘批次</text>
+        <strong>{{product.harvestBatch || product.batchName || selectedSpec.batchName}}</strong>
+      </view>
+      <view>
+        <text>发货说明</text>
+        <strong>{{product.deliveryNote || selectedSpec.expectedShipDate}}</strong>
+      </view>
+    </view>
+    <view class="detail-actions">
+      <button class="mini-action {{isFavorite ? 'active' : ''}}" bindtap="toggleFavorite">{{favoriteText}}</button>
+      <button class="mini-action" open-type="share">分享</button>
+    </view>
+  </view>
+
+  <view class="origin-card card">
+    <view class="origin-title">产地信息</view>
+    <view><text>产地：</text>{{product.origin}}</view>
+    <view><text>采摘：</text>{{product.harvestInfo}}</view>
+    <view><text>发货：</text>{{product.deliveryInfo}}</view>
+    <view><text>储存：</text>{{product.storageAdvice}}</view>
+    <view class="service-actions">
+      <button class="service-button primary" open-type="contact">微信客服</button>
+      <button class="service-button" bindtap="callService">复制电话/微信</button>
+    </view>
+  </view>
+
+  <view class="service-tags">
+    <view>源<text>产地直供</text></view>
+    <view>鲜<text>现摘发货</text></view>
+    <view>赔<text>坏果赔付</text></view>
+    <view>冷<text>冷链包装</text></view>
+  </view>
+
+  <section-title title="选择规格" />
+  <view class="spec-list">
+    <view
+      wx:for="{{product.specs}}"
+      wx:key="specId"
+      class="spec {{selectedSpecId === item.specId ? 'active' : ''}}"
+      data-id="{{item.specId}}"
+      bindtap="selectSpec"
+    >
+      <view wx:if="{{item.sceneTag}}" class="spec-scene">{{item.sceneTag}}</view>
+      <view class="spec-name">{{item.name}}</view>
+      <view class="spec-meta">{{item.weightText}} {{item.gradeText}}</view>
+      <view class="spec-price">¥{{item.price / 100}}</view>
+      <view class="spec-stock">库存 {{item.stock}} 件 · 限购 {{item.limitPerOrder || '不限' }}</view>
+      <view class="spec-stock">{{item.batchName}} {{item.expectedShipDate}}</view>
+    </view>
+  </view>
+
+  <view class="quantity card">
+    <text>购买数量</text>
+    <view class="stepper">
+      <button bindtap="minusQuantity">-</button>
+      <text>{{quantity}}</text>
+      <button bindtap="addQuantity">+</button>
+    </view>
+  </view>
+
+  <section-title title="规格与果园说明" />
+  <view class="info card">
+    <view><text>当前规格：</text>{{selectedSpec.name}} {{selectedSpec.weightText}} {{selectedSpec.gradeText}}</view>
+    <view wx:for="{{product.details}}" wx:key="*this"><text>果园说明：</text>{{item}}</view>
+    <view><text>包装：</text>{{product.packageInfo}}</view>
+    <view><text>配送：</text>{{product.deliveryInfo}}</view>
+  </view>
+
+  <section-title title="商品参数" />
+  <view class="param-card card">
+    <view wx:for="{{product.params}}" wx:key="label">
+      <text>{{item.label}}</text>
+      <strong>{{item.value}}</strong>
+    </view>
+  </view>
+
+  <section-title title="售后政策" />
+  <view class="policy-card card">
+    <view class="policy-title">坏果赔付规则</view>
+    <view>{{product.afterSaleRule || product.aftersaleInfo}}</view>
+    <view class="policy-note">签收后请及时开箱检查，申请售后时上传外箱、面单和坏果照片，可帮助商家快速核实。</view>
+  </view>
+
+  <section-title title="检测与合格证" />
+  <view class="info card">
+    <view wx:if="{{!product.qualityImages || product.qualityImages.length === 0}}">
+      <text>预留：</text>当前商品暂无检测/合格证图片，正式上线前需替换为真实合格证明或检测资料。
+    </view>
+    <image
+      wx:for="{{product.qualityImages}}"
+      wx:key="*this"
+      class="quality-image"
+      src="{{item}}"
+      mode="aspectFill"
+    />
+  </view>
+
+  <bottom-action-bar
+    primary-text="{{buyText}}"
+    secondary-text="{{addCartText}}"
+    primary-disabled="{{!canBuy}}"
+    secondary-disabled="{{!canBuy}}"
+    bind:primary="buyNow"
+    bind:secondary="addToCart"
+  />
+</view>

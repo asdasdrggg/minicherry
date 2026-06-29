@@ -1,0 +1,38 @@
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  gap: 18rpx;
+  padding: 18rpx 24rpx calc(18rpx + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1rpx solid #eeeeee;
+  box-sizing: border-box;
+}
+
+.primary,
+.secondary {
+  flex: 1;
+  height: 84rpx;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 84rpx;
+}
+
+.primary {
+  background: #9e2a2f;
+  color: #ffffff;
+}
+
+.secondary {
+  background: #fff4f2;
+  color: #9e2a2f;
+}
+
+.primary[disabled],
+.secondary[disabled] {
+  opacity: 0.58;
+}

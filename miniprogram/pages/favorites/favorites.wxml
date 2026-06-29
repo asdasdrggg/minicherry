@@ -1,0 +1,28 @@
+<view class="page history-page">
+  <view class="history-head">
+    <view>
+      <view class="history-title">我的收藏</view>
+      <view class="history-desc">已收藏的车厘子商品会保存在本机，方便再次查看。</view>
+    </view>
+    <button wx:if="{{items.length > 0}}" bindtap="clearAll">清空</button>
+  </view>
+
+  <empty-state wx:if="{{items.length === 0}}" text="暂无收藏商品" />
+  <view class="history-list">
+    <view
+      wx:for="{{items}}"
+      wx:key="id"
+      class="history-card"
+      data-id="{{item.id}}"
+      bindtap="goDetail"
+    >
+      <image src="{{item.mainImage}}" mode="aspectFill" />
+      <view class="history-body">
+        <view class="history-name">{{item.name}}</view>
+        <view class="history-subtitle">{{item.subtitle}}</view>
+        <view class="history-time">更新于 {{item.updatedAt}}</view>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+</view>

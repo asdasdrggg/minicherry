@@ -1,0 +1,23 @@
+<view class="product-card {{product.soldOut ? 'sold-out' : ''}}" hover-class="product-card-hover" bindtap="onTap">
+  <view class="cover-wrap">
+    <image class="cover" src="{{product.mainImage}}" mode="aspectFill" />
+    <view wx:if="{{product.badgeText}}" class="corner-badge">{{product.badgeText}}</view>
+  </view>
+  <view class="body">
+    <view class="name">{{product.name}}</view>
+    <view class="subtitle">{{product.subtitle}}</view>
+    <view class="tag-row">
+      <text class="origin-tag">{{product.originTag}}</text>
+      <text wx:if="{{product.tagText}}" class="soft-tag">{{product.tagText}}</text>
+    </view>
+    <view class="meta">
+      <text>{{product.stockText}}</text>
+      <text class="price">{{product.priceText}}</text>
+    </view>
+    <view wx:if="{{product.lowStockText}}" class="low-stock">{{product.lowStockText}}</view>
+    <view class="buy-row">
+      <text>成熟采摘 / 坏果可赔</text>
+      <text class="buy-button">{{product.actionText || '选规格'}}</text>
+    </view>
+  </view>
+</view>

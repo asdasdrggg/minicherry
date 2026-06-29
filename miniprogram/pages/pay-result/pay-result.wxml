@@ -1,0 +1,9 @@
+<view class="page result">
+  <view class="card panel">
+    <view class="symbol {{phase}}{{polling ? ' spin' : ''}}">{{symbol}}</view>
+    <view class="title">{{title}}</view>
+    <view class="desc">{{desc}}</view>
+    <button class="primary-button" bindtap="viewOrder">查看订单</button>
+    <button class="ghost-button" bindtap="backHome">返回首页</button>
+  </view>
+</view>

@@ -1,0 +1,18 @@
+<view class="bar">
+  <button
+    wx:if="{{secondaryText}}"
+    class="secondary"
+    disabled="{{secondaryDisabled}}"
+    bindtap="onSecondary"
+  >
+    {{secondaryText}}
+  </button>
+  <button
+    class="primary"
+    disabled="{{primaryDisabled}}"
+    loading="{{primaryLoading}}"
+    bindtap="onPrimary"
+  >
+    {{primaryText}}
+  </button>
+</view>

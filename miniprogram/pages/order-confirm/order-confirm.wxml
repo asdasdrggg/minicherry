@@ -1,0 +1,88 @@
+<view class="page confirm">
+  <view class="card address-block" bindtap="chooseAddress">
+    <view>
+      <view class="block-title">收货地址</view>
+      <view wx:if="{{address}}" class="address-name">{{address.name}} {{address.phone}}</view>
+      <view class="muted">{{addressText}}</view>
+      <view wx:if="{{addressError}}" class="address-error">{{addressError}}</view>
+    </view>
+    <text class="arrow">›</text>
+  </view>
+
+  <view class="card block">
+    <view class="block-title">商品明细</view>
+    <view class="product" wx:for="{{items}}" wx:key="specId">
+      <image src="{{item.image}}" mode="aspectFill" />
+      <view class="product-info">
+        <view class="name">{{item.productName}}</view>
+        <view class="muted">{{item.specText}} · x{{item.quantity}}</view>
+        <view class="batch">{{item.batchText}}</view>
+        <view class="line-price">{{item.priceText}} / 小计 {{item.amountText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card block">
+    <view class="block-title">配送与优惠</view>
+    <view class="fee-row">
+      <text>配送方式</text>
+      <text>产地冷链/顺丰优先</text>
+    </view>
+    <view class="fee-row">
+      <text>商品件数</text>
+      <text>{{totalQuantity}} 件</text>
+    </view>
+    <view class="fee-row coupon-row" bindtap="openCouponPicker">
+      <text>优惠券</text>
+      <view class="coupon-pick">
+        <text wx:if="{{usableCouponCount > 0 || selectedCouponId}}" class="coupon-value {{selectedCouponId ? 'active' : ''}}">{{couponText}}</text>
+        <text wx:else class="muted">{{availableCoupons.length > 0 ? '暂无可用券' : '暂无优惠券'}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+    <view class="fee-row">
+      <text>支付倒计时</text>
+      <text>{{countdownText}}</text>
+    </view>
+  </view>
+
+  <view class="card block">
+    <view class="fee-row">
+      <text>商品金额</text>
+      <text>{{productAmountText}}</text>
+    </view>
+    <view class="fee-row">
+      <text>运费</text>
+      <text>{{freightAmountText}}</text>
+    </view>
+    <view class="fee-row" wx:if="{{quote.discountAmount > 0}}">
+      <text>优惠券抵扣</text>
+      <text class="discount">-{{discountAmountText}}</text>
+    </view>
+    <view class="fee-row total">
+      <text>应付</text>
+      <text>{{payAmountText}}</text>
+    </view>
+  </view>
+
+  <view class="card block">
+    <view class="block-title">买家留言</view>
+    <textarea placeholder="可填写发货时间、口感偏好或企业采购备注" value="{{buyerMessage}}" bindinput="onMessageInput" />
+  </view>
+
+  <checkbox-group bindchange="toggleAgree">
+    <label class="agree">
+      <checkbox value="agree" checked="{{agreed}}" color="#9e2a2f" />
+      <view class="agree-copy">
+        我已阅读并同意
+        <text class="policy-link" data-type="userAgreement" catchtap="openPolicy">《用户服务协议》</text>
+        <text class="policy-link" data-type="privacyPolicy" catchtap="openPolicy">《隐私保护指引》</text>
+        <text class="policy-link" data-type="aftersaleRule" catchtap="openPolicy">《售后规则》</text>
+      </view>
+    </label>
+  </checkbox-group>
+
+  <button class="primary-button submit" loading="{{submitting}}" disabled="{{submitting || addressError}}" bindtap="submitOrder">
+    {{submitting ? '提交中' : '提交订单并支付'}}
+  </button>
+</view>

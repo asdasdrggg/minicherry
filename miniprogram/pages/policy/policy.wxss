@@ -1,0 +1,17 @@
+.content,
+.aftersale {
+  padding: 30rpx;
+  margin-bottom: 22rpx;
+}
+
+.title {
+  font-size: 34rpx;
+  font-weight: 800;
+}
+
+.text {
+  margin-top: 18rpx;
+  color: #555555;
+  font-size: 28rpx;
+  line-height: 1.8;
+}

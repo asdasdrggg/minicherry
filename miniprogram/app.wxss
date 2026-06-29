@@ -1,0 +1,77 @@
+page {
+  --color-cherry: #9e2a2f;
+  --color-wine: #6f1823;
+  --color-cream: #faf7f2;
+  --color-card: #ffffff;
+  --color-gold: #d99a4e;
+  --color-green: #3d8b5a;
+  --color-text: #2b1b1d;
+  --color-muted: #8b7778;
+  --color-border: #f1e6e2;
+  min-height: 100vh;
+  background: var(--color-cream);
+  color: var(--color-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  box-shadow: 0 10rpx 30rpx rgba(77, 33, 35, 0.06);
+}
+
+.primary-button,
+.ghost-button,
+.text-button {
+  height: 84rpx;
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 30rpx;
+}
+
+.primary-button {
+  background: var(--color-cherry);
+  color: #ffffff;
+}
+
+.ghost-button {
+  background: #fff4f2;
+  color: var(--color-cherry);
+  border: 1rpx solid var(--color-cherry);
+}
+
+.text-button {
+  background: #ffffff;
+  color: #333333;
+  border: 1rpx solid #eeeeee;
+}
+
+.primary-button[disabled],
+.ghost-button[disabled],
+.text-button[disabled] {
+  opacity: 0.58;
+}
+
+.muted {
+  color: #666666;
+}
+
+.price {
+  color: var(--color-cherry);
+  font-weight: 700;
+}
+
+.safe-bottom {
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+}

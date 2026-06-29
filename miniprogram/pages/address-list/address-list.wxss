@@ -1,0 +1,75 @@
+.address-page {
+  padding-bottom: calc(130rpx + env(safe-area-inset-bottom));
+}
+
+.address-list {
+  display: grid;
+  gap: 18rpx;
+}
+
+.address {
+  padding: 24rpx;
+}
+
+.address-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.name {
+  font-size: 31rpx;
+  font-weight: 800;
+}
+
+.phone {
+  margin-left: 18rpx;
+  color: #666666;
+  font-size: 26rpx;
+}
+
+.default {
+  padding: 6rpx 14rpx;
+  border-radius: 999rpx;
+  background: #fff4f2;
+  color: #9e2a2f;
+  font-size: 22rpx;
+  font-weight: 800;
+}
+
+.detail {
+  margin-top: 14rpx;
+  color: #555555;
+  font-size: 26rpx;
+  line-height: 1.55;
+}
+
+.actions {
+  display: flex;
+  gap: 14rpx;
+  margin-top: 18rpx;
+}
+
+.actions button {
+  width: 130rpx;
+  height: 56rpx;
+  margin: 0;
+  padding: 0;
+  border-radius: 28rpx;
+  background: #f8f8f8;
+  color: #555555;
+  font-size: 23rpx;
+  line-height: 56rpx;
+}
+
+.actions button::after {
+  border: 0;
+}
+
+.add {
+  position: fixed;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: calc(20rpx + env(safe-area-inset-bottom));
+}

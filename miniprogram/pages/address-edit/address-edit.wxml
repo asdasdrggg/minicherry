@@ -1,0 +1,20 @@
+<view class="page address-edit">
+  <view class="card form">
+    <button class="choose" bindtap="chooseWxAddress">从微信地址选择</button>
+    <input placeholder="收货人" value="{{address.name}}" data-field="name" bindinput="onInput" />
+    <input placeholder="手机号" value="{{address.phone}}" type="number" data-field="phone" bindinput="onInput" />
+    <view class="row">
+      <input placeholder="省份" value="{{address.province}}" data-field="province" bindinput="onInput" />
+      <input placeholder="城市" value="{{address.city}}" data-field="city" bindinput="onInput" />
+      <input placeholder="区县" value="{{address.district}}" data-field="district" bindinput="onInput" />
+    </view>
+    <textarea placeholder="详细地址，门牌号" value="{{address.detail}}" data-field="detail" bindinput="onInput" />
+    <label class="default-row">
+      <switch checked="{{isDefault}}" bindchange="toggleDefault" color="#9e2a2f" />
+      <text>设为默认地址</text>
+    </label>
+  </view>
+  <button class="primary-button" loading="{{saving}}" disabled="{{saving}}" bindtap="save">
+    {{saving ? '保存中' : '保存地址'}}
+  </button>
+</view>

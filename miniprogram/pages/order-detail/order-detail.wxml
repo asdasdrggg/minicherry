@@ -1,0 +1,84 @@
+<view class="page detail" wx:if="{{order}}">
+  <view class="card status">
+    <status-tag text="{{order.statusText}}" />
+    <view class="pay">{{order.payStatusText}}</view>
+  </view>
+
+  <view class="card block">
+    <view class="block-title">收货地址</view>
+    <view>{{order.address.name}} {{order.address.phone}}</view>
+    <view class="muted">{{order.address.province}}{{order.address.city}}{{order.address.district}}{{order.address.detail}}</view>
+  </view>
+
+  <view class="card product-group">
+    <view class="item" wx:for="{{order.items}}" wx:for-item="line" wx:key="key">
+      <image src="{{line.image}}" mode="aspectFill" />
+      <view class="product-info">
+        <view class="name">{{line.name}}</view>
+        <view class="muted">{{line.specText}} · {{line.quantityText}}</view>
+        <view class="price">{{line.amountText}}</view>
+      </view>
+    </view>
+    <view class="group-summary muted">共 {{order.totalQuantity}} 件</view>
+  </view>
+
+  <view class="card block">
+    <view class="fee-row"><text>商品金额</text><text>{{order.productAmountText}}</text></view>
+    <view class="fee-row"><text>运费</text><text>{{order.freightAmountText}}</text></view>
+    <view class="fee-row" wx:if="{{order.discountAmount > 0}}"><text>优惠</text><text class="discount">-{{order.discountAmountText}}</text></view>
+    <view class="fee-row total"><text>实付</text><text>{{order.payAmountText}}</text></view>
+  </view>
+
+  <view class="card block">
+    <view class="block-title">物流信息</view>
+    <view>快递公司：{{order.deliveryCompanyText}}</view>
+    <view>快递单号：{{order.deliveryTrackingNoText}}</view>
+    <view class="trace-list" wx:if="{{order.deliveryInfo && order.deliveryInfo.traces && order.deliveryInfo.traces.length > 0}}">
+      <view wx:for="{{order.deliveryInfo.traces}}" wx:key="time" class="trace">
+        <view class="trace-dot"></view>
+        <view>
+          <view>{{item.status}}</view>
+          <view class="muted">{{item.time}} {{item.location}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card block" wx:if="{{aftersale}}">
+    <view class="block-title">售后状态</view>
+    <view>售后单号：{{aftersale.aftersaleNo}}</view>
+    <view>原因：{{aftersale.reasonText}}</view>
+    <view>状态：{{aftersale.statusText}}</view>
+    <view>处理备注：{{aftersale.adminRemark || '-'}}</view>
+    <view>拒绝原因：{{aftersale.rejectReason || '-'}}</view>
+    <view>退款金额：{{aftersale.refundAmountText}}</view>
+    <view>更新时间：{{aftersale.updatedAtText}}</view>
+    <view class="aftersale-images">
+      <image
+        wx:for="{{aftersale.images}}"
+        wx:key="id"
+        src="{{item.thumbnailUrl}}"
+        mode="aspectFill"
+        data-url="{{item.url}}"
+        bindtap="previewAftersaleImage"
+      />
+    </view>
+  </view>
+
+  <view class="card block">
+    <view class="block-title">订单信息</view>
+    <view>订单编号：{{order.orderNo}}</view>
+    <view>下单时间：{{order.createdAtText}}</view>
+    <view>支付时间：{{order.paidAtText}}</view>
+    <view>发货时间：{{order.deliveredAtText}}</view>
+    <view>完成时间：{{order.completedAtText}}</view>
+    <view>买家留言：{{order.buyerMessage || '-'}}</view>
+    <view>管理员备注：{{order.adminRemark || '-'}}</view>
+  </view>
+
+  <button wx:if="{{order.status === 'pending_payment'}}" class="primary-button" bindtap="payAgain">继续支付</button>
+  <button wx:if="{{order.status === 'pending_payment'}}" class="ghost-button" bindtap="cancelOrder">取消订单</button>
+  <button wx:if="{{order.status === 'pending_receipt'}}" class="primary-button" bindtap="completeOrder">确认收货</button>
+  <button wx:if="{{order.status === 'pending_delivery' || order.status === 'pending_receipt' || order.status === 'completed'}}" class="ghost-button" bindtap="applyAftersale">申请售后</button>
+  <button class="text-button" bindtap="callService">联系客服</button>
+</view>

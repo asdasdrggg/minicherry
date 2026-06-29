@@ -1,0 +1,21 @@
+<view class="page policy">
+  <view class="card content" wx:if="{{type !== 'aftersales'}}">
+    <view class="title">{{title}}</view>
+    <view class="text">{{content}}</view>
+  </view>
+
+  <view wx:else>
+    <empty-state wx:if="{{aftersales.length === 0}}" text="暂无售后记录" />
+    <view class="card aftersale" wx:for="{{aftersales}}" wx:key="id">
+      <view class="title">{{item.aftersaleNo}}</view>
+      <view class="text">订单：{{item.orderNo}}</view>
+      <view class="text">原因：{{item.reasonText}}</view>
+      <view class="text">状态：{{item.statusText}}</view>
+      <view class="text">描述：{{item.description}}</view>
+      <view class="text">处理备注：{{item.adminRemark || '-'}}</view>
+      <view class="text">拒绝原因：{{item.rejectReason || '-'}}</view>
+      <view class="text">退款金额：{{item.refundAmountText}}</view>
+      <view class="text">时间：{{item.createdAtText}}</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,48 @@
+<view class="page orders">
+  <scroll-view class="tabs" scroll-x>
+    <view
+      wx:for="{{tabs}}"
+      wx:key="value"
+      class="tab {{active === item.value ? 'active' : ''}}"
+      data-value="{{item.value}}"
+      bindtap="switchTab"
+    >
+      {{item.label}}
+    </view>
+  </scroll-view>
+
+  <empty-state wx:if="{{orders.length === 0}}" text="暂无订单" />
+
+  <view
+    wx:for="{{orders}}"
+    wx:key="id"
+    class="card order"
+    data-id="{{item.id}}"
+    bindtap="viewDetail"
+  >
+    <view class="order-head">
+      <text>{{item.orderNo}}</text>
+      <status-tag text="{{item.statusText}}" />
+    </view>
+    <view class="order-body">
+      <view class="item" wx:for="{{item.items}}" wx:for-item="line" wx:key="key">
+        <image src="{{line.image}}" mode="aspectFill" />
+        <view class="info">
+          <view class="name">{{line.name}}</view>
+          <view class="muted">{{line.specText}} · {{line.quantityText}}</view>
+          <view class="price">{{line.amountText}}</view>
+        </view>
+      </view>
+      <view class="order-summary">
+        <text class="muted">共 {{item.totalQuantity}} 件</text>
+        <text class="pay">实付 {{item.payAmountText}}</text>
+      </view>
+    </view>
+    <view class="actions" catchtap="noop">
+      <button wx:if="{{item.status === 'pending_payment'}}" data-id="{{item.id}}" bindtap="payAgain">继续支付</button>
+      <button wx:if="{{item.status === 'pending_payment'}}" data-id="{{item.id}}" bindtap="cancelOrder">取消订单</button>
+      <button wx:if="{{item.status === 'pending_receipt'}}" data-id="{{item.id}}" bindtap="completeOrder">确认收货</button>
+      <button wx:if="{{item.status === 'pending_delivery' || item.status === 'pending_receipt' || item.status === 'completed'}}" data-id="{{item.id}}" bindtap="applyAftersale">申请售后</button>
+    </view>
+  </view>
+</view>

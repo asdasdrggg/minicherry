@@ -1,0 +1,12 @@
+{
+  "name": "@cherry/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "vitest run ../tests/business ../tests/mock-flow",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

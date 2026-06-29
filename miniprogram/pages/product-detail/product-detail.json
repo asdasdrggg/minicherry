@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "price-tag": "/components/price-tag/price-tag",
+    "section-title": "/components/section-title/section-title",
+    "bottom-action-bar": "/components/bottom-action-bar/bottom-action-bar"
+  },
+  "navigationBarTitleText": "商品详情"
+}

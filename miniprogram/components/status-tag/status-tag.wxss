@@ -1,0 +1,11 @@
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40rpx;
+  padding: 0 16rpx;
+  border-radius: 8rpx;
+  background: #fff4f2;
+  color: #9e2a2f;
+  font-size: 22rpx;
+  font-weight: 600;
+}

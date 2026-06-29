@@ -1,0 +1,66 @@
+.result {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.panel {
+  width: 100%;
+  padding: 56rpx 32rpx;
+  text-align: center;
+}
+
+.symbol {
+  width: 112rpx;
+  height: 112rpx;
+  margin: 0 auto 24rpx;
+  border-radius: 56rpx;
+  line-height: 112rpx;
+  color: #ffffff;
+  background: #d9822b;
+  font-size: 58rpx;
+  font-weight: 800;
+}
+
+.symbol.success {
+  background: #2e7d32;
+}
+
+.symbol.processing {
+  background: #9e2a2f;
+}
+
+.symbol.fail,
+.symbol.cancel,
+.symbol.timeout {
+  background: #b0533a;
+}
+
+.symbol.spin {
+  animation: cherry-spin 1.1s linear infinite;
+}
+
+@keyframes cherry-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.title {
+  font-size: 38rpx;
+  font-weight: 800;
+}
+
+.desc {
+  margin: 18rpx 0 38rpx;
+  color: #666666;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+button {
+  margin-top: 18rpx;
+}

@@ -1,0 +1,29 @@
+<view class="page address-page">
+  <empty-state wx:if="{{addresses.length === 0}}" text="暂无收货地址" />
+
+  <view class="address-list">
+    <view
+      wx:for="{{addresses}}"
+      wx:key="id"
+      class="card address"
+      data-id="{{item.id}}"
+      bindtap="chooseAddress"
+    >
+      <view class="address-head">
+        <view>
+          <text class="name">{{item.name}}</text>
+          <text class="phone">{{item.phone}}</text>
+        </view>
+        <text wx:if="{{item.isDefault}}" class="default">默认</text>
+      </view>
+      <view class="detail">{{item.province}}{{item.city}}{{item.district}}{{item.detail}}</view>
+      <view class="actions" catchtap="noop">
+        <button data-id="{{item.id}}" bindtap="editAddress">编辑</button>
+        <button data-id="{{item.id}}" bindtap="setDefault">设默认</button>
+        <button data-id="{{item.id}}" bindtap="deleteAddress">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <button class="primary-button add" bindtap="addAddress">新增收货地址</button>
+</view>

@@ -1,0 +1,31 @@
+{
+  "appid": "touristappid",
+  "projectname": "cherry-shop-miniprogram",
+  "miniprogramRoot": "./",
+  "compileType": "miniprogram",
+  "setting": {
+    "urlCheck": false,
+    "useCompilerPlugins": ["typescript"],
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true
+  },
+  "packOptions": {
+    "ignore": [
+      { "type": "folder", "value": "../node_modules" },
+      { "type": "folder", "value": "../admin" },
+      { "type": "folder", "value": "../mock-server" },
+      { "type": "folder", "value": "../cloudfunctions" },
+      { "type": "folder", "value": "../.tools" },
+      { "type": "folder", "value": "../.wechat-agent" },
+      { "type": "folder", "value": "../.playwright-cli" },
+      { "type": "folder", "value": "../output" },
+      { "type": "folder", "value": "../tests" },
+      { "type": "folder", "value": "../docs" },
+      { "type": "file", "value": "../package-lock.json" },
+      { "type": "file", "value": "../*.log" }
+    ],
+    "include": []
+  }
+}

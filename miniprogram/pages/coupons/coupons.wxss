@@ -1,0 +1,101 @@
+.coupons {
+  padding: 24rpx;
+  padding-bottom: calc(56rpx + env(safe-area-inset-bottom));
+}
+
+.section {
+  margin-bottom: 28rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #333333;
+  margin-bottom: 16rpx;
+}
+
+.coupon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  margin-bottom: 18rpx;
+  box-shadow: 0 4rpx 16rpx rgba(158, 42, 47, 0.08);
+  border-left: 10rpx solid #9e2a2f;
+}
+
+.coupon.usable {
+  border-left-color: #9e2a2f;
+}
+
+.coupon.disabled {
+  border-left-color: #cccccc;
+  opacity: 0.7;
+}
+
+.coupon.claimable {
+  background: linear-gradient(120deg, #fff4f2 0%, #ffffff 60%);
+}
+
+.coupon-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.coupon-big {
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #9e2a2f;
+}
+
+.coupon.disabled .coupon-big {
+  color: #999999;
+}
+
+.coupon-name {
+  font-size: 26rpx;
+  color: #555555;
+  margin-top: 6rpx;
+}
+
+.coupon-valid {
+  font-size: 22rpx;
+  color: #999999;
+  margin-top: 6rpx;
+}
+
+.coupon-reason {
+  font-size: 22rpx;
+  color: #b0533a;
+  margin-top: 6rpx;
+}
+
+.coupon-tag {
+  font-size: 24rpx;
+  color: #9e2a2f;
+  border: 1rpx solid #9e2a2f;
+  border-radius: 20rpx;
+  padding: 4rpx 18rpx;
+  flex-shrink: 0;
+}
+
+.coupon-tag.grey {
+  color: #999999;
+  border-color: #dddddd;
+}
+
+.claim-btn {
+  flex-shrink: 0;
+  margin: 0 !important;
+  background: #9e2a2f !important;
+  color: #ffffff !important;
+}
+
+.tips {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #aaaaaa;
+  line-height: 1.6;
+}

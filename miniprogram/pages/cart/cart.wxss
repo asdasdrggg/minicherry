@@ -1,0 +1,133 @@
+.cart-page {
+  padding-bottom: calc(150rpx + env(safe-area-inset-bottom));
+}
+
+.cart-list {
+  display: grid;
+  gap: 20rpx;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 52rpx 150rpx 1fr;
+  gap: 18rpx;
+  padding: 22rpx;
+}
+
+.cart-item.disabled {
+  opacity: 0.62;
+}
+
+.check {
+  width: 42rpx;
+  height: 42rpx;
+  margin-top: 52rpx;
+  border: 2rpx solid #dfc9c5;
+  border-radius: 21rpx;
+  color: transparent;
+  text-align: center;
+  line-height: 42rpx;
+  font-weight: 800;
+}
+
+.check.active {
+  border-color: #9e2a2f;
+  background: #9e2a2f;
+  color: #ffffff;
+}
+
+.cart-item image {
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 14rpx;
+  background: #fff4f2;
+}
+
+.info {
+  min-width: 0;
+}
+
+.name {
+  font-size: 29rpx;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 14rpx;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.stepper button {
+  width: 52rpx;
+  height: 52rpx;
+  padding: 0;
+  border-radius: 26rpx;
+  background: #fff4f2;
+  color: #9e2a2f;
+  line-height: 52rpx;
+}
+
+.reason {
+  margin-top: 8rpx;
+  color: #9e2a2f;
+  font-size: 23rpx;
+}
+
+.remove {
+  width: 88rpx;
+  height: 48rpx;
+  margin: 12rpx 0 0;
+  padding: 0;
+  background: #f8f8f8;
+  color: #777777;
+  font-size: 22rpx;
+  line-height: 48rpx;
+}
+
+.remove::after,
+.stepper button::after,
+.settle-bar button::after {
+  border: 0;
+}
+
+.settle-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+  padding: 18rpx 24rpx calc(18rpx + env(safe-area-inset-bottom));
+  background: #ffffff;
+  border-top: 1rpx solid #eeeeee;
+}
+
+.pay {
+  margin-top: 6rpx;
+  color: #9e2a2f;
+  font-size: 32rpx;
+  font-weight: 900;
+}
+
+.settle-bar button {
+  width: 220rpx;
+  height: 84rpx;
+  border-radius: 42rpx;
+  background: #9e2a2f;
+  color: #ffffff;
+  font-size: 29rpx;
+  font-weight: 800;
+  line-height: 84rpx;
+}

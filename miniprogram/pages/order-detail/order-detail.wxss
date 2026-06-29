@@ -1,0 +1,130 @@
+.status,
+.block,
+.product,
+.product-group {
+  margin-bottom: 22rpx;
+  padding: 24rpx;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pay {
+  color: #666666;
+  font-size: 26rpx;
+}
+
+.block {
+  display: grid;
+  gap: 12rpx;
+  color: #555555;
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+
+.block-title {
+  color: #333333;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.product {
+  display: flex;
+  gap: 20rpx;
+}
+
+.product-group {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.product-group .item {
+  display: flex;
+  gap: 20rpx;
+}
+
+.product image,
+.product-group image {
+  width: 170rpx;
+  height: 170rpx;
+  border-radius: 12rpx;
+  background: #fff4f2;
+  flex-shrink: 0;
+}
+
+.group-summary {
+  text-align: right;
+  font-size: 24rpx;
+}
+
+.product-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.fee-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.discount {
+  color: #9e2a2f;
+}
+
+.total {
+  color: #333333;
+  font-weight: 800;
+}
+
+button {
+  margin-bottom: 18rpx;
+}
+
+.detail {
+  padding-bottom: calc(56rpx + env(safe-area-inset-bottom));
+}
+
+.aftersale-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 8rpx;
+}
+
+.aftersale-images image {
+  width: 132rpx;
+  height: 132rpx;
+  border-radius: 12rpx;
+  background: #f4f4f4;
+}
+
+.trace-list {
+  display: grid;
+  gap: 14rpx;
+  margin-top: 12rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx solid #f0e7e3;
+}
+
+.trace {
+  display: grid;
+  grid-template-columns: 22rpx 1fr;
+  gap: 12rpx;
+}
+
+.trace-dot {
+  width: 14rpx;
+  height: 14rpx;
+  margin-top: 12rpx;
+  border-radius: 7rpx;
+  background: #9e2a2f;
+}

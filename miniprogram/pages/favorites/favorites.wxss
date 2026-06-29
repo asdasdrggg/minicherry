@@ -1,0 +1,94 @@
+.history-page {
+  background: linear-gradient(180deg, #fff8ef 0%, #faf5ee 100%);
+  padding-bottom: calc(80rpx + env(safe-area-inset-bottom));
+}
+
+.history-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin-bottom: 24rpx;
+}
+
+.history-title {
+  color: #231f20;
+  font-size: 38rpx;
+  font-weight: 800;
+}
+
+.history-desc {
+  margin-top: 8rpx;
+  color: #6b5a5a;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.history-head button {
+  flex: 0 0 auto;
+  width: 112rpx;
+  height: 56rpx;
+  margin: 0;
+  padding: 0;
+  border-radius: 28rpx;
+  background: #fff0f1;
+  color: #9f2530;
+  font-size: 24rpx;
+  line-height: 56rpx;
+}
+
+.history-head button::after {
+  border: 0;
+}
+
+.history-list {
+  display: grid;
+  gap: 18rpx;
+}
+
+.history-card {
+  display: grid;
+  grid-template-columns: 156rpx 1fr 32rpx;
+  gap: 18rpx;
+  align-items: center;
+  padding: 18rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  box-shadow: 0 10rpx 28rpx rgba(93, 41, 41, 0.06);
+}
+
+.history-card image {
+  width: 156rpx;
+  height: 126rpx;
+  border-radius: 18rpx;
+  background: #fff0f1;
+}
+
+.history-body {
+  min-width: 0;
+}
+
+.history-name {
+  color: #231f20;
+  font-size: 28rpx;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.history-subtitle,
+.history-time {
+  margin-top: 8rpx;
+  color: #6b5a5a;
+  font-size: 23rpx;
+  line-height: 1.45;
+}
+
+.history-time {
+  color: #a79a9a;
+  font-size: 21rpx;
+}
+
+.arrow {
+  color: #c8b8b8;
+  font-size: 42rpx;
+}

@@ -1,0 +1,41 @@
+{
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "uglifyFileName": false,
+    "enhance": true,
+    "packNpmRelationList": [],
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "useCompilerPlugins": [
+      "typescript"
+    ],
+    "minifyWXML": true
+  },
+  "compileType": "miniprogram",
+  "miniprogramRoot": "miniprogram/",
+  "cloudfunctionRoot": "cloudfunctions/",
+  "projectname": "cherry-shop-miniprogram",
+  "simulatorPluginLibVersion": {},
+  "packOptions": {
+    "ignore": [
+      { "type": "folder", "value": "node_modules" },
+      { "type": "folder", "value": "admin" },
+      { "type": "folder", "value": "mock-server" },
+      { "type": "folder", "value": ".tools" },
+      { "type": "folder", "value": ".wechat-agent" },
+      { "type": "folder", "value": ".playwright-cli" },
+      { "type": "folder", "value": "output" },
+      { "type": "file", "value": "package-lock.json" },
+      { "type": "file", "value": "*.log" }
+    ],
+    "include": []
+  },
+  "appid": "touristappid",
+  "editorSetting": {}
+}

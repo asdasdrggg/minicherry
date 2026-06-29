@@ -1,0 +1,113 @@
+<view class="home-page">
+  <view class="top-shell">
+    <view class="brand-row">
+      <view>
+        <view class="brand-title">{{brandTitle}}</view>
+        <view class="brand-subtitle">{{brandSubtitle}}</view>
+      </view>
+      <view class="harvest-pill">坏果可赔</view>
+    </view>
+    <view class="search-card">
+      <text class="search-icon">⌕</text>
+      <input placeholder="搜索车厘子、礼盒装、企业团购" confirm-type="search" bindconfirm="submitSearch" />
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="home-skeleton">
+    <view class="skeleton-hero"></view>
+    <view class="skeleton-card" wx:for="{{skeletons}}" wx:key="*this"></view>
+  </view>
+
+  <view wx:elif="{{errorText}}" class="home-state">
+    <view class="state-title">首页加载失败</view>
+    <view class="state-desc">{{errorText}}</view>
+    <button bindtap="loadHome">重新加载</button>
+  </view>
+
+  <block wx:else>
+    <view class="hero-card">
+      <view class="hero-copy">
+        <view class="hero-kicker">当季现摘 / 按批次发货</view>
+        <view class="hero-title">{{heroTitle}}</view>
+        <view class="hero-desc">{{heroSubtitle}}</view>
+        <button class="hero-btn" bindtap="scrollToProducts">查看当季好货</button>
+      </view>
+      <image wx:if="{{heroImage}}" class="hero-img" src="{{heroImage}}" mode="aspectFill" />
+    </view>
+
+    <view class="quick-grid">
+      <view
+        wx:for="{{quickEntries}}"
+        wx:key="id"
+        class="quick-item"
+        data-id="{{item.id}}"
+        bindtap="onQuickEntryTap"
+      >
+        <view class="quick-icon">{{item.icon}}</view>
+        <view class="quick-name">{{item.name}}</view>
+      </view>
+    </view>
+
+    <view class="notice-strip">
+      <text class="notice-label">采摘公告</text>
+      <text class="notice-text">{{announcement}}</text>
+    </view>
+
+    <view class="section-card coupon-section" wx:if="{{couponCards.length > 0}}">
+      <view class="section-head compact">
+        <view>
+          <view class="section-title">果园优惠</view>
+          <view class="section-subtitle">新人券、满减券、包邮券</view>
+        </view>
+        <view class="section-link" bindtap="goCoupons">我的券</view>
+      </view>
+      <scroll-view class="coupon-scroll" scroll-x>
+        <view
+          wx:for="{{couponCards}}"
+          wx:key="id"
+          class="coupon-card {{item.state !== 'claimable' ? 'disabled' : ''}}"
+          data-id="{{item.id}}"
+          data-state="{{item.state}}"
+          bindtap="onCouponTap"
+        >
+          <view class="coupon-amount">{{item.amountText}}</view>
+          <view class="coupon-info">
+            <view>{{item.name}}</view>
+            <text>{{item.thresholdText}}</text>
+          </view>
+          <view class="coupon-action">{{item.stateText}}</view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="guarantees">
+      <view class="guarantee" wx:for="{{guarantees}}" wx:key="label">
+        <text class="guarantee-icon">{{item.icon}}</text>
+        <text>{{item.label}}</text>
+      </view>
+    </view>
+
+    <view id="product-section" class="section-head">
+      <view>
+        <view class="section-title">{{sectionTitle}}</view>
+        <view class="section-subtitle">按成熟批次分拣，来自四川雅安汉源</view>
+      </view>
+      <view class="section-link" data-id="all" bindtap="goCategory">全部商品</view>
+    </view>
+
+    <empty-state wx:if="{{featuredProducts.length === 0}}" text="暂无上架商品" />
+    <view class="grid">
+      <product-card
+        wx:for="{{featuredProducts}}"
+        wx:key="id"
+        product="{{item}}"
+        bind:select="onProductSelect"
+      />
+    </view>
+
+    <view class="story-panel">
+      <view class="story-title">果园履约说明</view>
+      <view class="story-text">成熟后按付款顺序采摘、分拣、打包，商品详情页会展示批次、规格、发货说明和坏果赔付规则。偏远地区建议先联系客服确认时效。</view>
+    </view>
+  </block>
+</view>
